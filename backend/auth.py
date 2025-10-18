@@ -10,7 +10,10 @@ import os
 from database import get_db
 from models import User
 
-SECRET_KEY = os.getenv("SESSION_SECRET", "your-secret-key-change-this")
+SECRET_KEY = os.getenv("SESSION_SECRET")
+if not SECRET_KEY:
+    raise ValueError("SESSION_SECRET environment variable must be set for JWT authentication")
+
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24
 
