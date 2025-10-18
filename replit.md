@@ -124,6 +124,8 @@ The application is configured for iframe embedding:
 - Created admin dashboard with kayak management
 - Added booking conflict prevention
 - Configured workflows for auto-start
+- **Security Fix**: Enforced SESSION_SECRET requirement (fails fast if not set)
+- **Bug Fix**: Fixed 2-3 hour rental timestamps to preserve time components
 
 ## Next Steps
 1. Integrate Stripe for payment processing
