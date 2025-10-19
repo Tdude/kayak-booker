@@ -1,4 +1,29 @@
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+// Automatically detect the API URL based on the environment
+const getApiUrl = () => {
+  if (import.meta.env.VITE_API_URL) {
+    return import.meta.env.VITE_API_URL;
+  }
+  
+  // In production/Replit environment, construct the backend URL
+  if (typeof window !== 'undefined') {
+    const hostname = window.location.hostname;
+    const port = window.location.port;
+    
+    // If we're on a Replit domain, backend is on port 8000
+    if (hostname.includes('replit.dev') || hostname.includes('repl.co')) {
+      // If port is specified in URL (like :5000), replace it with :8000
+      if (port) {
+        return `${window.location.protocol}//${hostname}:8000`;
+      }
+      // Otherwise use port 8000 directly
+      return `${window.location.protocol}//${hostname}:8000`;
+    }
+  }
+  
+  return 'http://localhost:8000';
+};
+
+const API_URL = getApiUrl();
 
 export const api = {
   async request(endpoint: string, options: RequestInit = {}) {
