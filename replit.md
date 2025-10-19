@@ -1,7 +1,7 @@
 # Kayak Booking System
 
 ## Overview
-A standalone, iframe-embeddable kayak rental booking system built with FastAPI (backend) and SvelteKit with Tailwind CSS (frontend). The system allows customers to browse kayaks, view detailed specifications, and book rentals while admins can manage the kayak inventory and view bookings.
+My initial Replit project: A standalone, with a little luck, iframe-embeddable kayak rental booking system built with FastAPI (backend) and SvelteKit with Tailwind CSS (frontend). The system allows customers/club members to browse kayaks, view detailed specifications, and book rentals while admins can manage the kayak inventory and view bookings.
 
 ## Project Architecture
 
